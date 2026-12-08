@@ -3,7 +3,7 @@ Includes lexicons with Boolean conditions and conditional expressions, and proce
 
 ## Where are the lexicons?
 
-The static text files for the lexicons have moved in a separate repo, to facilitate testing. The repo you are presently visiting includes the code logic to handle these lexicons, and in particular the rules to make decisions based on them.
+Edit word lists in [umigon-static-files](https://github.com/seinecle/umigon-static-files). This library loads those files and evaluates their conditions. Use the resource layout and configuration documented there. Pass a nonblank language code to the loader. Its `load()` method reports a blank or absent language code with `IllegalArgumentException`.
 
 ## Try it
 
@@ -11,10 +11,11 @@ These lexicons are implemented in a click-and-point, free, registration-free [we
 
 ## Multilingual
 
-* English, French and Spanish are covered and new languages will be added.
+* The resource tree contains English, French and Spanish lexicons and shared multilingual rules.
 
 ## License
-See the [license](LICENSE.md) file. These data and code can be used for non commercial *and commercial* purposes, provided you attribute it to its author.
+
+[MIT License](LICENSE.md).
 
 ## Credit
 * Author: [Clément Levallois](https://twitter.com/seinecle)

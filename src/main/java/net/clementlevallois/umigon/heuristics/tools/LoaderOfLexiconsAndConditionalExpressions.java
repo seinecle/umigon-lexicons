@@ -64,8 +64,7 @@ public class LoaderOfLexiconsAndConditionalExpressions {
 
     public void load() {
         if (lang == null || lang.isBlank()) {
-            System.out.println("lang is null or empty in the heuristics loading class. Exiting");
-            System.exit(1);
+            throw new IllegalArgumentException("A language code is required to load the lexicons");
         }
         List<String> fileNames = new ArrayList();
         fileNames.add("10_negations.txt");

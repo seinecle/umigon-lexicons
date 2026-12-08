@@ -9,7 +9,7 @@ import java.util.Set;
 import net.clementlevallois.umigon.heuristics.tools.LoaderOfLexiconsAndConditionalExpressions;
 import net.clementlevallois.umigon.heuristics.tools.TextFragmentOps;
 import net.clementlevallois.umigon.model.classification.BooleanCondition;
-import static net.clementlevallois.umigon.model.classification.BooleanCondition.BooleanConditionEnum.isImmediatelyPrecededByNegativePriorAssociation;
+import static net.clementlevallois.umigon.model.classification.BooleanCondition.BooleanConditionEnum.isImmediatelyPrecededByPositivePriorAssociation;
 import net.clementlevallois.umigon.model.NGram;
 
 /**
@@ -19,7 +19,7 @@ import net.clementlevallois.umigon.model.NGram;
 public class IsImmediatelyPrecededByPriorPositiveAssociation {
 
     public static BooleanCondition check(boolean stripped, List<NGram> textFragmentsThatAreNGrams, NGram ngram, LoaderOfLexiconsAndConditionalExpressions lexiconsAndTheirConditionalExpressions, Set<String> stopwords) {
-        BooleanCondition booleanCondition = new BooleanCondition(isImmediatelyPrecededByNegativePriorAssociation);
+        BooleanCondition booleanCondition = new BooleanCondition(isImmediatelyPrecededByPositivePriorAssociation);
 
         List<NGram> ngramsFoundAtIndexMinusOne = TextFragmentOps.getNGramsAtRelativeOrdinalIndex(textFragmentsThatAreNGrams, ngram, -1);
         List<NGram> ngramsFoundAtIndexMinusTwo = TextFragmentOps.getNGramsAtRelativeOrdinalIndex(textFragmentsThatAreNGrams, ngram, -2);
@@ -55,10 +55,10 @@ public class IsImmediatelyPrecededByPriorPositiveAssociation {
             allNgramsFound.addAll(ngramsFoundAtIndexMinusFive);
         }
 
-        List<NGram> nGramsThatMatchedANegation = TextFragmentOps.checkIfListOfNgramsMatchStringsFromCollection(stripped, allNgramsFound, lexiconsAndTheirConditionalExpressions.getSetNegativePriorAssociations());
-        booleanCondition.setTokenInvestigatedGetsMatched(!nGramsThatMatchedANegation.isEmpty());
-        if (!nGramsThatMatchedANegation.isEmpty()) {
-            booleanCondition.setAssociatedKeywordMatchedAsTextFragment(nGramsThatMatchedANegation);
+        List<NGram> matchingAssociations = TextFragmentOps.checkIfListOfNgramsMatchStringsFromCollection(stripped, allNgramsFound, lexiconsAndTheirConditionalExpressions.getSetPositivePriorAssociations());
+        booleanCondition.setTokenInvestigatedGetsMatched(!matchingAssociations.isEmpty());
+        if (!matchingAssociations.isEmpty()) {
+            booleanCondition.setAssociatedKeywordMatchedAsTextFragment(matchingAssociations);
             booleanCondition.setTextFragmentMatched(ngram);
         }
         return booleanCondition;
